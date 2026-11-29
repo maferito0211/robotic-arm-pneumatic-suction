@@ -2,9 +2,12 @@
 
 ## Project Overview
 
-This project presents a **3 DOF anthropomorphic robotic arm with a pneumatic suction system** designed for automated packaging of bagged and packed food products. The system is teleoperated via Bluetooth using a custom remote control, allowing the user to define motion routines and control the suction system.
+This project presents a **3 DOF robotic arm with a pneumatic suction system** designed for automated packaging of bagged and packed food products. The system is teleoperated via Bluetooth using a custom remote control, allowing the user to define motion routines and control the suction system.
 
 The project integrates **mechanical design, electronic control, pneumatic systems, embedded programming, and robotic kinematics**, making it a complete mechatronic solution aligned with Industry 4.0 automation concepts.
+
+<img width="642" height="506" alt="brazoyctrl" src="https://github.com/user-attachments/assets/3991440d-2409-4312-83fe-59521a3ed7ab" />
+
 
 ---
 
@@ -48,6 +51,9 @@ Two independent circuits:
    - Two push buttons:
      - Suction ON/OFF
      - Automatic routine
+    
+   <img width="529" height="915" alt="3" src="https://github.com/user-attachments/assets/c86bab02-3655-404b-9a87-d213fdf32438" />
+
 
 ---
 
@@ -59,11 +65,17 @@ Two independent circuits:
 - Sends commands via Bluetooth
 - Push buttons trigger suction or routine execution
 
+<img width="4032" height="1960" alt="20221218_193746" src="https://github.com/user-attachments/assets/803e5602-7c78-424b-8383-c05008235fab" />
+
+
 ### Robotic Arm
 - Decodes Bluetooth commands
 - Moves corresponding servomotor
 - Controls pneumatic suction system
 - Executes automatic routines
+
+<img width="1102" height="772" alt="image" src="https://github.com/user-attachments/assets/77da5e97-15e3-4066-a1e2-8031c0285eaf" />
+
 
 ---
 
@@ -100,9 +112,8 @@ Link lengths:
 | 450      | Butter packet    | Partial    |
 | 500      | Popcorn bag      | Failed     |
 
-### Tuna Stacking Test
+<img width="1305" height="738" alt="prueba3" src="https://github.com/user-attachments/assets/df85e377-06c9-4729-8ffe-849e5706fdf7" />
 
-Average stacking time: **53.3 seconds**
 
 ---
 
@@ -142,9 +153,9 @@ Robotic Arm with Pneumatic Suction System to Pack Bagged Food/
 
 ## Authors
 
+- María Fernanda Maldonado  
 - Sebastián Betancourt  
 - Harold Lucero  
-- María Fernanda Maldonado  
 
 School of Mechatronics  
 Universidad Internacional del Ecuador  
