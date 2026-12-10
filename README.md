@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-This project presents a **3 DOF robotic arm with a pneumatic suction system** designed for automated packaging of bagged and packed food products. The system is teleoperated via Bluetooth using a custom remote control, allowing the user to define motion routines and control the suction system.
+This project presents a **3 DOF robotic arm with a pneumatic suction system** designed to handle bagged and packed food products for packaging. The system is teleoperated via Bluetooth using a custom remote control, which allows the user to move the arm, control the suction system and trigger a predefined transport routine, as a first step towards the automation of this task.
 
-The project integrates **mechanical design, electronic control, pneumatic systems, embedded programming, and robotic kinematics**, making it a complete mechatronic solution aligned with Industry 4.0 automation concepts.
+The project integrates **mechanical design, electronic control, pneumatic systems, embedded programming, and robotic kinematics**, making it a complete mechatronic prototype and a first step towards Industry 4.0 automation of food packaging.
 
 <img width="642" height="506" alt="brazoyctrl" src="https://github.com/user-attachments/assets/3991440d-2409-4312-83fe-59521a3ed7ab" />
 
@@ -27,14 +27,15 @@ The project integrates **mechanical design, electronic control, pneumatic system
 
 ### Mechanical System
 - Based on EEZYbotArm MK2 model (modified base and end-effector)
-- Three servomotors for X, Y, Z movement
+- Three MG946R servomotors driving the three revolute joints: base rotation, shoulder and elbow
 - Parallel mechanism keeps the end-effector horizontal
-- Suction cup installed at the tip for food handling
+- 45 mm flat suction cup installed at the tip for food handling
 
 ### Pneumatic System
-- Vacuum generator with pneumatic suction cup
-- Solenoid valve selected using flow coefficient calculations
-- Designed for loads up to approximately 300g
+- FESTO VN vacuum generator operating at 4 bar (about 0.91 bar of vacuum)
+- 45 mm flat suction cup (minimum required diameter: 11.4 mm for a 300 g load)
+- 3V3 (3/2) solenoid valve, selected using flow coefficient calculations (Cv ≈ 0.23)
+- Designed for loads up to approximately 300 g
 
 ### Electronic System
 Two independent circuits:
@@ -42,15 +43,16 @@ Two independent circuits:
 1. **Robotic Arm Controller**
    - Arduino
    - HC-05 Bluetooth module
-   - Three servomotors
-   - Power regulation and protection components
+   - Three MG946R servomotors
+   - Relay module that switches the 3V3 solenoid valve
+   - 12 V / 5 A power supply, step-down converter and protection components
 
 2. **Remote Control**
-   - Arduino
+   - Arduino powered by a 9 V battery
    - Three potentiometers for joint control
    - Two push buttons:
      - Suction ON/OFF
-     - Automatic routine
+     - Predefined transport routine (from the right to the left extended position)
     
    <img width="529" height="915" alt="3" src="https://github.com/user-attachments/assets/c86bab02-3655-404b-9a87-d213fdf32438" />
 
@@ -71,8 +73,8 @@ Two independent circuits:
 ### Robotic Arm
 - Decodes Bluetooth commands
 - Moves corresponding servomotor
-- Controls pneumatic suction system
-- Executes automatic routines
+- Activates/deactivates the suction system through the relay
+- Executes the predefined transport routine
 
 <img width="1102" height="772" alt="image" src="https://github.com/user-attachments/assets/77da5e97-15e3-4066-a1e2-8031c0285eaf" />
 
@@ -86,7 +88,7 @@ The robotic arm is modeled using Denavit-Hartenberg parameters.
 Implemented analyses:
 
 - Forward kinematics
-- Inverse kinematics (Newton-Raphson method)
+- Inverse kinematics (closed-form solution using atan2)
 - Jacobian matrix for velocity analysis
 
 Link lengths:
@@ -104,9 +106,9 @@ Link lengths:
 
 | Weight (g) | Product          | Result     |
 |----------|------------------|------------|
-| 80       | ACT II           | Success    |
+| 80       | Tea flavoring box | Success   |
 | 145      | Tuna can         | Success    |
-| 160      | ACT II box       | Success    |
+| 160      | Popcorn box (ACT II) | Success |
 | 290      | Tuna packaging   | Success    |
 | 400      | Canned product   | Partial    |
 | 450      | Butter packet    | Partial    |
@@ -114,6 +116,10 @@ Link lengths:
 
 <img width="1305" height="738" alt="prueba3" src="https://github.com/user-attachments/assets/df85e377-06c9-4729-8ffe-849e5706fdf7" />
 
+
+### Stacking Test
+
+Stacking three tuna cans took an average of **53.4 s** over 10 trials (range: 50–60 s).
 
 ---
 
@@ -153,9 +159,9 @@ Robotic Arm with Pneumatic Suction System to Pack Bagged Food/
 
 ## Authors
 
-- María Fernanda Maldonado  
 - Sebastián Betancourt  
 - Harold Lucero  
+- María Fernanda Maldonado  
 
 School of Mechatronics  
 Universidad Internacional del Ecuador  
